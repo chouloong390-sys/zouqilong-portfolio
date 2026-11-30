@@ -25,7 +25,7 @@
     #about .experience strong { font-weight: 600; }
   </style>
   <script src="assets/hls.min.js" defer></script>
-  <script src="app.js?v=55d4640bd9c8" defer></script>
+  <script src="app.js?v=0f1a2050651c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#works">跳到作品</a>
@@ -45,10 +45,10 @@
         <a class="text-link hero-link" href="#works">浏览完整作品 <span aria-hidden="true">↓</span></a>
       </div>
       <div class="showcase">
-        <video id="showcase-video" muted playsinline loop preload="none" poster="assets/hero.jpg?v=1cb71f6b9bab" aria-label="精选作品片段预览">
-          <source data-src="media/showcase.mp4?v=0556d88972a2" type="video/mp4">
+        <video id="showcase-video" autoplay muted playsinline loop disablepictureinpicture disableremoteplayback preload="auto" poster="assets/hero.jpg?v=1cb71f6b9bab" aria-label="精选作品片段预览">
+          <source src="media/showcase.mp4?v=c2725f25b5ea" type="video/mp4">
         </video>
-        <div class="showcase-caption"><span class="preview-label"><i aria-hidden="true"></i>作品片段</span><button id="showcase-toggle" class="round-control" type="button" aria-label="播放片段预览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button></div>
+        <div class="showcase-caption"><span class="preview-label"><i aria-hidden="true"></i>作品片段</span></div>
       </div>
       <div class="hero-meta"><span>邹其龙 · 深圳</span><span>产品 TVC / 海外广告 / 摄影 / 摄像</span></div>
     </section>
@@ -57,7 +57,7 @@
       <div class="content-shell">
         <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="works-title">从产品，到体验。</h2></div><p class="section-note">20 组作品 · 25 个视频版本。<br>点击即可观看。</p></div>
         <div class="filters" role="group" aria-label="筛选作品类型">
-          <button type="button" class="filter active" data-filter="all" aria-pressed="true">全部作品 <span>20</span></button>
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">精选作品 <span>18</span></button>
           <button type="button" class="filter" data-filter="tvc" aria-pressed="false">产品视频</button>
           <button type="button" class="filter" data-filter="ads" aria-pressed="false">广告视频</button>
           <button type="button" class="filter" data-filter="installation" aria-pressed="false">安装演示</button>
@@ -72,11 +72,11 @@
             <button class="poster-button" type="button" data-film="1" aria-label="播放：动态支撑 · 产品形象篇"><img src="assets/poster-20.jpg" alt="动态支撑 · 产品形象篇的视频画面" loading="lazy" width="1440" height="810"><span class="duration">02:52</span><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></span></button>
             <div class="card-copy"><p class="card-kicker">02 / 产品视频 · 中文</p><h3><button data-film="1" type="button">动态支撑 · 产品形象篇</button></h3><p>结构动画与真人实拍结合，呈现产品机制、支撑细节与多场景体验。</p><div class="card-bottom"><span>横版</span><button data-film="1" type="button" class="text-link">播放完整作品 <span aria-hidden="true">↗</span></button></div></div>
           </article>
-          <article class="work-card" data-category="installation">
+          <article class="work-card" data-category="installation" data-category-only hidden>
             <button class="poster-button" type="button" data-film="2" aria-label="播放：一步步，完成组装。"><img src="assets/poster-01.jpg" alt="一步步，完成组装。的视频画面" loading="lazy" width="1440" height="810"><span class="duration">03:57</span><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></span></button>
             <div class="card-copy"><p class="card-kicker">03 / 安装演示 · 英文字幕</p><h3><button data-film="2" type="button">一步步，完成组装。</button></h3><p>从部件识别到安装完成，以操作全景与细节特写呈现组装步骤。</p><div class="card-bottom"><span>横版</span><button data-film="2" type="button" class="text-link">播放完整作品 <span aria-hidden="true">↗</span></button></div></div>
           </article>
-          <article class="work-card" data-category="installation">
+          <article class="work-card" data-category="installation" data-category-only hidden>
             <button class="poster-button" type="button" data-film="3" aria-label="播放：从零件，到日常使用。"><img src="assets/poster-04.jpg" alt="从零件，到日常使用。的视频画面" loading="lazy" width="1440" height="810"><span class="duration">06:50</span><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></span></button>
             <div class="card-copy"><p class="card-kicker">04 / 安装与使用 · 中文说明</p><h3><button data-film="3" type="button">从零件，到日常使用。</button></h3><p>完整呈现产品安装、功能调节与使用过程，将每个步骤连成清晰的体验。</p><div class="card-bottom"><span>横版</span><button data-film="3" type="button" class="text-link">播放完整作品 <span aria-hidden="true">↗</span></button></div></div>
           </article>

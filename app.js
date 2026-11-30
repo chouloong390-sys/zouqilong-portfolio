@@ -4,17 +4,19 @@ const video=document.querySelector('#film-video');
 const status=document.querySelector('#playback-status');
 const retry=document.querySelector('#retry-film');
 const hero=document.querySelector('#showcase-video');
-const heroToggle=document.querySelector('#showcase-toggle');
-let hls=null,currentFilm=0,currentVariant=0,lastTrigger=null,heroUserPaused=false,heroVisible=false;
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saveData=navigator.connection?.saveData;
+let hls=null,currentFilm=0,currentVariant=0,lastTrigger=null;
 
-function loadHero(){const source=hero.querySelector('source');if(!source.src){source.src=source.dataset.src;hero.load();}}
-function updateHeroButton(){const paused=hero.paused;heroToggle.setAttribute('aria-label',paused?'播放片段预览':'暂停片段预览');heroToggle.innerHTML=paused?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';}
-hero.addEventListener('play',updateHeroButton);hero.addEventListener('pause',updateHeroButton);
-heroToggle.addEventListener('click',()=>{loadHero();if(hero.paused){heroUserPaused=false;hero.play().catch(()=>{});}else{heroUserPaused=true;hero.pause();}});
-new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;if(heroVisible&&!heroUserPaused&&!reduceMotion&&!saveData&&!document.querySelector('dialog[open]')){loadHero();hero.play().catch(()=>{});}else if(!heroVisible){hero.pause();}},{threshold:.15}).observe(hero);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hero.pause();else if(heroVisible&&!heroUserPaused&&!reduceMotion&&!document.querySelector('dialog[open]')){hero.play().catch(()=>{});}});
+function syncHeroPlayback() {
+  if (document.hidden || document.querySelector('dialog[open]')) {
+    hero.pause();
+    return;
+  }
+  hero.muted = true;
+  hero.play().catch(() => {});
+}
+document.addEventListener('visibilitychange', syncHeroPlayback);
+window.addEventListener('pageshow', syncHeroPlayback);
+syncHeroPlayback();
 
 function disposePlayer(){video.pause();if(hls){hls.destroy();hls=null;}video.removeAttribute('src');video.load();}
 function playWhenReady(){video.play().catch(()=>{status.textContent='点击播放器中的播放按钮开始观看。';});}
@@ -50,14 +52,22 @@ function openFilm(index,trigger){lastTrigger=trigger;hero.pause();dialog.showMod
 document.querySelectorAll('[data-film]').forEach(button=>button.addEventListener('click',()=>openFilm(Number(button.dataset.film),button)));
 document.querySelector('#close-film').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
-dialog.addEventListener('close',()=>{disposePlayer();document.body.classList.remove('player-open');lastTrigger?.focus({preventScroll:true});if(heroVisible&&!heroUserPaused&&!reduceMotion&&!saveData)hero.play().catch(()=>{});});
-document.querySelector('#next-film').addEventListener('click',()=>setFilm(currentFilm+1));
+dialog.addEventListener('close',()=>{disposePlayer();document.body.classList.remove('player-open');lastTrigger?.focus({preventScroll:true});syncHeroPlayback();});
+const workCards = Array.from(document.querySelectorAll('.work-card'));
+document.querySelector('#next-film').addEventListener('click', () => {
+  const visibleFilms = workCards.filter(card => !card.hidden)
+    .map(card => Number(card.querySelector('[data-film]').dataset.film));
+  const next = (visibleFilms.indexOf(currentFilm) + 1) % visibleFilms.length;
+  setFilm(visibleFilms[next]);
+});
 retry.addEventListener('click',()=>setFilm(currentFilm,true,currentVariant));
 
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
   const filter=button.dataset.filter;
   document.querySelectorAll('[data-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-  document.querySelectorAll('.work-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter;});
+  workCards.forEach(card => {
+    card.hidden = filter === 'all' ? card.hasAttribute('data-category-only') : card.dataset.category !== filter;
+  });
 }));
 document.querySelector('#copy-phone').addEventListener('click',async()=>{
   const message=document.querySelector('#copy-status');
@@ -75,5 +85,5 @@ document.querySelector('#close-photo').addEventListener('click',()=>photoDialog.
 document.querySelector('#previous-photo').addEventListener('click',()=>showPhoto(currentPhoto-1));document.querySelector('#next-photo').addEventListener('click',()=>showPhoto(currentPhoto+1));
 photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(currentPhoto-1);}if(e.key==='ArrowRight'){e.preventDefault();showPhoto(currentPhoto+1);}});
 photoDialog.addEventListener('click',e=>{if(e.target===photoDialog){const r=photoDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)photoDialog.close();}});
-photoDialog.addEventListener('close',()=>{document.querySelector('#full-photo').removeAttribute('src');document.body.classList.remove('player-open');lastPhotoTrigger?.focus({preventScroll:true});if(heroVisible&&!heroUserPaused&&!reduceMotion&&!saveData)hero.play().catch(()=>{});});
+photoDialog.addEventListener('close',()=>{document.querySelector('#full-photo').removeAttribute('src');document.body.classList.remove('player-open');lastPhotoTrigger?.focus({preventScroll:true});syncHeroPlayback();});
 document.querySelectorAll('[data-photo-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-photo-filter]').forEach(f=>{f.classList.toggle('active',f===b);f.setAttribute('aria-pressed',String(f===b));});document.querySelectorAll('.photo-card').forEach(p=>{p.hidden=b.dataset.photoFilter!=='all'&&p.dataset.photoCategory!==b.dataset.photoFilter;});}));
