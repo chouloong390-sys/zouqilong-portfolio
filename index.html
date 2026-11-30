@@ -12,6 +12,18 @@
   <title>邹其龙 · 影像作品</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=851574039933">
+  <style>
+    #about { column-gap: clamp(36px, 6vw, 88px); }
+    #about h2 { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.35; letter-spacing: -.035em; }
+    #about .profile-details { margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    #about .profile-details a { white-space: nowrap; }
+    #about .profile-details a:hover { text-decoration: underline; }
+    #about .profile-copy { margin-top: 24px; }
+    #about .profile-copy, #about .experience p { font-size: 16px; line-height: 1.85; text-wrap: pretty; }
+    #about .experience + .experience { margin-top: 28px; padding-top: 26px; border-top: 1px solid #dedee2; }
+    #about .experience h3 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; letter-spacing: -.025em; }
+    #about .experience strong { font-weight: 600; }
+  </style>
   <script src="assets/hls.min.js" defer></script>
   <script src="app.js?v=55d4640bd9c8" defer></script>
 </head>
@@ -159,8 +171,22 @@
 <figure class="photo-card" data-photo-category="commercial"><button class="photo-button" type="button" data-photo="17" aria-label="查看摄影作品：交流之间"><img src="assets/photos/photo-18-thumb.jpg" width="2400" height="1601" loading="lazy" alt="双人办公交流与产品使用场景"><span class="photo-expand" aria-hidden="true">↗</span></button><figcaption><span>交流之间</span><span>商业场景</span></figcaption></figure></div></div></section>
 
     <section class="about-section content-shell" id="about" aria-labelledby="about-title">
-      <div class="about-intro"><p class="eyebrow">ABOUT ME</p><h2 id="about-title">专注产品影像。</h2><div class="about-summary"><p>专长于产品 TVC 与海外广告视频，兼具摄影、摄像与剪辑能力。</p><p>擅长 AI 工具使用、策划管理与创意构思。</p></div><div class="identity"><strong>邹其龙</strong><span>工作地点 · 深圳</span></div></div>
-      <div class="expertise" aria-label="我的专长"><div><span class="expertise-number">01</span><h3>产品 TVC 视频</h3><span class="expertise-en">Product commercial</span></div><div><span class="expertise-number">02</span><h3>海外广告视频</h3><span class="expertise-en">Overseas advertising</span></div><div><span class="expertise-number">03</span><h3>摄影 · 摄像 · 剪辑</h3><span class="expertise-en">Photography, filmmaking & editing</span></div></div>
+      <div class="about-intro">
+        <p class="eyebrow">关于我</p>
+        <h2 id="about-title">邹其龙｜产品影像创作与项目统筹</h2>
+        <p class="profile-details">26 岁 · 全日制本科 · 数字媒体艺术专业<br>工作地点：深圳　联系电话：<a href="tel:15813866233">15813866233</a></p>
+        <p class="profile-copy">专注产品 TVC 与海外营销影像，兼具创意策划、摄影布光、后期剪辑与跨团队项目管理经验。擅长用光影呈现产品质感，用剪辑节奏与声音设计讲清产品卖点。熟悉 Amazon、品牌独立站及 Instagram、Facebook、TikTok、YouTube 的内容特点，能针对投放场景调整开场三秒、信息密度与画幅，并运用 AI 工具辅助分镜预演和素材处理，缩短创意沟通与制作周期。</p>
+      </div>
+      <div>
+        <article class="experience">
+          <h3>SIHOO 西昊｜2024–至今</h3>
+          <p>统筹产品 TVC 与海外广告视频制作。面对新品上市与大促投放并行，能与业务团队明确哪些内容必须按期上线、哪些需求可以分阶段交付，据此调配创意、拍摄与后期资源，把控交付进度、成片质量与品牌风格。以所支持的北美独立站为例，<strong>2025 年全年成交规模同比增长 140.1%，2026 年 1–10 月较上年同期增长 190.7%。</strong></p>
+        </article>
+        <article class="experience">
+          <h3>Nilight｜2022–2024</h3>
+          <p>面向北美市场，参与 Nilight 品牌故事片、汽车大灯宣传片及前照灯外拍视频的策划、拍摄与后期制作。通过越野涉水、夜间林道等实车场景，将前照灯的照射范围与实际使用效果直观呈现，为品牌传播与产品营销提供影像支持。<strong>期间，Nilight 品牌年销售额达人民币 5 亿元。</strong></p>
+        </article>
+      </div>
     </section>
 
     <section id="contact" class="contact-section" aria-labelledby="contact-title"><div class="content-shell"><p class="eyebrow">LET’S CONNECT</p><h2 id="contact-title">期待一次交流。</h2><p class="contact-intro">关于作品，也关于新的工作机会。</p><a class="phone-number" href="tel:15813866233">158 1386 6233 <span aria-hidden="true">↗</span></a><div class="contact-details"><span>邹其龙 · 深圳</span><button id="copy-phone" class="text-link" type="button">复制电话号码</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></div></section>
